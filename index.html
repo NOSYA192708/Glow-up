@@ -211,6 +211,38 @@ table.plan tr.cur td{background:var(--rose-soft)}
 .badge span{font-size:.68rem;color:var(--muted);line-height:1.25}
 .empty{padding:18px;border:1.5px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:.9rem}
 .rem .row.done .tx b{text-decoration:none;opacity:1}
+/* Moments de vie */
+.themes{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.themes::-webkit-scrollbar{display:none}
+.theme{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:10px 14px;display:grid;justify-items:center;gap:2px;min-width:96px;font-weight:800;font-size:.78rem}
+.theme .e{font-size:1.5rem}
+.theme.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mhero{border-radius:24px;padding:18px;background:linear-gradient(135deg,var(--lilac-soft),var(--rose-soft));border:1px solid var(--line);display:grid;gap:8px}
+.ep{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px;border-radius:18px;background:var(--surface-2)}
+.ep.done{background:var(--rose-soft)}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--rose-deep);color:#fff;font-size:1.1rem;display:grid;place-items:center;flex:none;transition:transform .15s}
+.play:active{transform:scale(.9)}
+.play.ghost{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.ep .tx{min-width:0;overflow-wrap:anywhere}
+.ep .tx b{display:block;line-height:1.3}
+.ep .meta{font-size:.76rem;color:var(--muted)}
+.ep .acts{padding:0;margin-top:8px}
+.hearts{display:flex;gap:2px}
+.hearts button{border:0;background:none;font-size:1.15rem;padding:4px;min-width:34px;min-height:34px;opacity:.35;filter:grayscale(1)}
+.hearts button.on{opacity:1;filter:none}
+.boxlist{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:.88rem}
+.rec{display:flex;align-items:center;gap:10px}
+.recdot{width:12px;height:12px;border-radius:50%;background:#D64560;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mini{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:19;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.mini .in{max-width:696px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 12px;display:grid;gap:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.mini .top{display:flex;align-items:center;gap:10px;padding:0}
+.mini .top b{flex:1;min-width:0;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini audio{width:100%;height:36px}
+.mini .x{border:0;background:transparent;color:var(--bg);font-size:1.1rem;width:36px;height:36px}
+body.has-mini .wrap{padding-bottom:210px}
+body.has-mini .toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+.tab{font-size:.62rem}
 .note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px}
 .recipe{margin-left:40px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
 .recipe ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
@@ -243,7 +275,7 @@ table.cmp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color
 
 /* Onglets en bas */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
 .tab{border:0;background:none;padding:8px 2px 9px;display:grid;justify-items:center;gap:2px;font-size:.68rem;font-weight:800;color:var(--muted);min-height:60px;position:relative}
 .tab .ic{font-size:1.25rem;line-height:1.2;transition:transform .2s}
 .tab.on{color:var(--rose-deep)}
@@ -277,6 +309,7 @@ table.cmp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color
   <p class="note">Menus équilibrés à titre indicatif (≈ 1 500 à 1 700 kcal/jour). Écoute ton corps et demande conseil à un professionnel de santé si besoin.</p>
 </div>
 
+<div class="mini" id="mini" hidden><div class="in"><div class="top"><span>🎧</span><b id="mini-t"></b><button class="x" data-a="ministop" aria-label="Arrêter la lecture">✕</button></div><audio id="mini-a" controls preload="metadata"></audio></div></div>
 <nav class="tabs" aria-label="Sections">
   <div class="in" id="tabs"></div>
 </nav>
@@ -449,6 +482,112 @@ const ANGLES = {face:"Face",profil:"Profil",dos:"Dos"};
 const yt = q => "https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 let openRecipe=null, assets=null, uploading=false;
 
+/* ---------- Moments de vie ---------- */
+const MOMENTS = [
+ {id:"regles",e:"🌷",n:"Premières règles",pour:"Pour les jeunes filles et les parents qui les accompagnent",
+  intro:"Un moment important, qu'on peut vivre avec douceur quand on sait à quoi s'attendre et qu'on se sent entourée.",
+  box:["Un petit guide illustré pour comprendre son corps","Un kit pour tester plusieurs protections","Une bouillotte toute douce","Une tisane réconfortante","Un carnet pour noter son cycle","Une carte pour écrire un mot à sa fille"],
+  eps:[
+   {id:"r1",t:"C'est quoi, les règles ?",d:"Expliquer simplement ce qui se passe dans le corps, sans gêne.",s:"Bienvenue dans ce premier épisode. Les règles, c'est un signe que ton corps grandit. Chaque mois, il se prépare, puis il se renouvelle. C'est naturel, et ça arrive à la moitié de l'humanité. Dans cet épisode, on en parle simplement, sans tabou et sans gêne."},
+   {id:"r2",t:"Préparer sa petite trousse",d:"Ce qu'on peut glisser dans son sac pour se sentir sereine.",s:"Avoir une petite trousse avec soi, c'est se sentir prête. Une protection de rechange, une culotte, des mouchoirs, et pourquoi pas un petit mot doux. On fait le tour ensemble de ce qui rassure vraiment."},
+   {id:"r3",t:"En parler en famille",d:"Des idées pour ouvrir la conversation entre mère et fille.",s:"Parler des règles en famille, ça peut sembler intimidant. Pourtant, quelques mots suffisent pour ouvrir la porte. Dans cet épisode, des idées concrètes pour lancer la conversation avec bienveillance."}]},
+ {id:"cycle",e:"🌙",n:"Mon cycle au quotidien",pour:"Pour toutes les femmes qui veulent mieux se connaître",
+  intro:"Mieux comprendre son cycle aide à s'organiser, à bouger et à prendre soin de soi au bon moment.",
+  box:["Un carnet de suivi du cycle","Une huile de massage pour le ventre","Une tisane cocooning","Des chaussettes toutes douces","Une carte des 4 phases du cycle"],
+  eps:[
+   {id:"c1",t:"Les quatre saisons du cycle",d:"Hiver, printemps, été, automne : une façon douce de voir son mois.",s:"On compare souvent le cycle aux quatre saisons. Un temps pour se reposer, un temps pour se relancer, un temps où l'on rayonne, et un temps pour ralentir. Apprendre à les reconnaître, c'est apprendre à s'écouter."},
+   {id:"c2",t:"Bouger selon son énergie",d:"Adapter le sport à son ressenti du moment.",s:"Certains jours, on a envie de tout donner. D'autres, une marche ou un peu de yoga suffisent. Et c'est très bien comme ça. Dans cet épisode, on parle de bouger avec son corps, pas contre lui."},
+   {id:"c3",t:"Quand en parler à un professionnel",d:"Repérer les signes qui méritent un avis médical.",s:"Des douleurs qui empêchent de vivre normalement, ce n'est pas à banaliser. Cet épisode t'aide à repérer quand il est utile de consulter un médecin ou une sage-femme, pour être accompagnée."}]},
+ {id:"maternite",e:"🤍",n:"Grossesse & post-partum",pour:"Pour les futures et jeunes mamans",
+  intro:"Un chapitre plein d'émotions, où prendre soin de soi compte autant que préparer l'arrivée du bébé.",
+  box:["Une huile de massage neutre","Un carnet de souvenirs","Des chaussettes chaudes","Un bon pour un moment rien qu'à soi","Une liste des personnes à appeler en cas de besoin"],
+  eps:[
+   {id:"m1",t:"Prendre soin de soi pendant la grossesse",d:"Des petits rituels pour se sentir bien dans son corps qui change.",s:"Pendant la grossesse, le corps change vite. Quelques rituels simples peuvent faire beaucoup de bien : du repos, de l'hydratation, des moments pour soi. On en parle ensemble, en douceur."},
+   {id:"m2",t:"Le quatrième trimestre",d:"Les premières semaines après la naissance, sans filtre.",s:"On parle beaucoup de la grossesse, moins de l'après. Les premières semaines avec un bébé sont intenses. Cet épisode est là pour normaliser ce que tu vis et te rappeler que tu n'es pas seule."},
+   {id:"m3",t:"Demander de l'aide sans culpabiliser",d:"Pourquoi se faire aider est une force.",s:"Demander de l'aide, ce n'est pas un échec. C'est une façon de prendre soin de toi et de ta famille. Dans cet épisode, des idées concrètes pour oser demander."}]},
+ {id:"menopause",e:"🌸",n:"Ménopause",pour:"Pour les femmes en périménopause et ménopause",
+  intro:"Une nouvelle saison de vie, qu'on peut aborder avec plus de sérénité quand on en parle librement.",
+  box:["Un brumisateur rafraîchissant","Une crème hydratante pour le corps","Une tisane du soir","Un carnet pour noter ses ressentis","Un petit guide des gestes doux du quotidien"],
+  eps:[
+   {id:"n1",t:"Périménopause : les premiers signes",d:"Reconnaître les changements et mettre des mots dessus.",s:"La périménopause peut commencer plusieurs années avant la ménopause. Le sommeil, l'humeur, le cycle peuvent changer. Mettre des mots sur ce qu'on vit, c'est déjà se sentir mieux."},
+   {id:"n2",t:"Sommeil et chaleurs : les gestes doux",d:"Des astuces simples pour des nuits plus sereines.",s:"Une chambre fraîche, des couches de vêtements légers, un rituel du soir apaisant. Ce sont de petits gestes, mais ils peuvent changer une nuit. Et si c'est difficile, un professionnel de santé peut t'accompagner."},
+   {id:"n3",t:"Une nouvelle saison de vie",d:"Changer de regard sur cette étape.",s:"La ménopause n'est pas une fin. C'est une nouvelle saison, avec ses défis et ses libertés. Dans cet épisode, des femmes partagent ce que cette étape leur a apporté."}]},
+ {id:"confiance",e:"✨",n:"Confiance en soi",pour:"Pour chaque femme, à chaque âge",
+  intro:"Se sentir bien dans sa peau, ça se cultive, un petit pas après l'autre.",
+  box:["Un miroir de poche avec une phrase positive","Un carnet de gratitude","Des cartes d'affirmations","Une bougie pour un moment à soi"],
+  eps:[
+   {id:"f1",t:"Le miroir bienveillant",d:"Changer la façon dont on se parle à soi-même.",s:"Et si tu te parlais comme tu parles à ta meilleure amie ? Dans cet épisode, un petit exercice à faire devant le miroir, chaque matin, pour changer ton regard sur toi."},
+   {id:"f2",t:"Oser dire non",d:"Poser ses limites avec douceur et fermeté.",s:"Dire non, c'est aussi dire oui à soi. On parle des petites phrases qui aident à poser ses limites, sans se justifier et sans culpabiliser."},
+   {id:"f3",t:"Célébrer ses petites victoires",d:"Remarquer chaque progrès, même minuscule.",s:"Une séance de sport, un verre d'eau de plus, une routine du soir faite malgré la fatigue. Ce sont des victoires. Dans cet épisode, on apprend à les célébrer."}]}
+];
+let recTitle="", momentId="regles", playing=null, rec=null, recT0=0, recTimer=null;
+function media(){ S.prof.media=S.prof.media||{listened:{},rating:{},notes:{},custom:[]}; const m=S.prof.media; m.listened=m.listened||{}; m.rating=m.rating||{}; m.notes=m.notes||{}; m.custom=m.custom||[]; return m; }
+function epCard(ep,custom){
+  const m=media(), done=m.listened[ep.id], r=m.rating[ep.id]||0, isPlay=playing&&playing.id===ep.id;
+  const hasAudio=custom&&(ep.blob||ep.url);
+  let h='<div class="ep'+(done?' done':'')+'"><button class="play'+(isPlay?'':'')+'" data-a="'+(custom?'playcustom':'playdemo')+'" data-id="'+esc(ep.id)+'" aria-label="'+(isPlay?'Arrêter':'Écouter')+' : '+esc(ep.t)+'">'+(isPlay?'❚❚':'▶')+'</button><div class="tx"><b>'+esc(ep.t)+'</b><span class="meta">'+(custom?(ep.blob?'Mon enregistrement':(ep.url&&/\.(mp3|m4a|aac|wav|ogg|webm)(\?|$)/i.test(ep.url)?'Mon épisode audio':'Lien externe'))+(ep.dur?' · '+ep.dur:''):'Démo lue par la voix du téléphone · ≈ 1 min')+'</span>'+(ep.d?'<div class="small" style="margin-top:4px">'+esc(ep.d)+'</div>':'');
+  h+='<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="sbtn" data-a="listened" data-id="'+esc(ep.id)+'">'+(done?'✓ Écouté':'Marquer écouté')+'</button><span class="hearts" role="group" aria-label="Ma note">'+[1,2,3,4,5].map(i=>'<button class="'+(i<=r?'on':'')+'" data-a="rate" data-id="'+esc(ep.id)+'" data-v="'+i+'" aria-label="'+i+' sur 5">💗</button>').join("")+'</span>'+(custom?'<button class="xbtn" data-a="delep" data-id="'+esc(ep.id)+'" aria-label="Supprimer l\'épisode">✕</button>':'')+'</div>';
+  h+='<input class="field" style="margin-top:8px;min-height:40px;font-size:.85rem" id="note-'+esc(ep.id)+'" data-in="epnote-'+esc(ep.id)+'" maxlength="200" placeholder="Mon avis sur ce format…" value="'+esc(m.notes[ep.id]||"")+'">';
+  return h+'</div></div>';
+}
+function vMoments(){
+  const th=MOMENTS.find(x=>x.id===momentId)||MOMENTS[0], m=media();
+  const mine=m.custom.filter(c=>c.th===th.id);
+  const all=th.eps.length+mine.length, heard=th.eps.concat(mine).filter(e=>m.listened[e.id]).length;
+  let h='<div class="stack"><section class="card"><div class="card-h"><h2>Moments de vie</h2><span class="tag">Podcasts</span></div><p class="small muted" style="margin:-4px 0 12px">Des épisodes pour accompagner chaque étape de la vie d\'une femme. Écoute, note le format, et enregistre tes propres épisodes pour tester tes futures box.</p><div class="themes">'+
+    MOMENTS.map(x=>'<button class="theme'+(x.id===th.id?' on':'')+'" data-a="moment" data-id="'+x.id+'"><span class="e">'+x.e+'</span>'+x.n+'</button>').join("")+'</div></section>';
+  h+='<section class="mhero"><div class="eyebrow">'+esc(th.pour)+'</div><h2>'+th.e+' '+esc(th.n)+'</h2><p style="margin:0">'+esc(th.intro)+'</p><div class="chips"><span class="chip num">🎧 '+heard+' / '+all+' écoutés</span></div></section>';
+  h+='<section class="card"><div class="card-h"><h3>Épisodes</h3></div><div class="list">'+th.eps.map(e=>epCard(e,false)).join("")+mine.map(e=>epCard(e,true)).join("")+'</div></section>';
+  // ajouter un épisode
+  h+='<section class="card"><div class="card-h"><h3>Ajouter mon épisode</h3></div>';
+  if(rec) h+='<div class="rec"><span class="recdot"></span><b class="num" id="rec-time">0:00</b><span class="small muted" style="flex:1">Enregistrement en cours…</span><button class="sbtn pri" data-a="recstop">■ Terminer</button></div>';
+  else h+='<form class="form" data-f="ep" style="gap:8px"><input class="field" id="ep-t" name="t" maxlength="80" placeholder="Titre de l\'épisode" required aria-label="Titre"><input class="field" id="ep-u" name="u" type="url" inputmode="url" placeholder="Lien (fichier audio, Spotify, YouTube…) facultatif" aria-label="Lien"><div class="acts" style="padding:0;display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn pri" type="submit">Ajouter avec le lien</button><button class="sbtn" type="button" data-a="recstart">🎙 M\'enregistrer</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">📁 Importer un audio<input id="ep-file" type="file" accept="audio/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div></form><p class="small muted" style="margin:8px 0 0">L\'épisode est ajouté au thème « '+esc(th.n)+' ». Tes enregistrements restent sur ton téléphone.</p>';
+  h+='</section>';
+  h+='<section class="card soft"><h3>📦 Idée de box « '+esc(th.n)+' »</h3><ul class="boxlist">'+th.box.map(b=>'<li>'+esc(b)+'</li>').join("")+'<li>Un QR code vers les épisodes du thème</li></ul></section>';
+  h+='<p class="small muted" style="text-align:center;margin:0">Contenus d\'information et de bien-être. Ils ne remplacent pas l\'avis d\'un professionnel de santé.</p>';
+  return h+'</div>';
+}
+function stopAll(){ try{ speechSynthesis.cancel(); }catch(e){} const a=document.getElementById("mini-a"); a.pause(); a.removeAttribute("src"); a.load(); playing=null; document.getElementById("mini").hidden=true; document.body.classList.remove("has-mini"); }
+function showMini(t,src){ const mi=document.getElementById("mini"), a=document.getElementById("mini-a"); document.getElementById("mini-t").textContent=t; mi.hidden=false; document.body.classList.add("has-mini"); if(src){ a.hidden=false; a.src=src; a.play().catch(()=>{}); } else a.hidden=true; }
+function playDemo(id){
+  const ep=MOMENTS.flatMap(x=>x.eps).find(e=>e.id===id); if(!ep) return;
+  if(playing&&playing.id===id){ stopAll(); render(); return; }
+  stopAll();
+  if(!("speechSynthesis" in window)){ toast("La lecture de démo n'est pas disponible sur ce téléphone"); return; }
+  const u=new SpeechSynthesisUtterance(ep.t+". "+ep.s); u.lang="fr-FR"; u.rate=0.95;
+  const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang)); if(v) u.voice=v;
+  u.onend=()=>{ if(playing&&playing.id===id){ stopAll(); media().listened[id]=1; persist("profil"); render(); } };
+  playing={id}; showMini(ep.t+" · démo",null); speechSynthesis.speak(u); render();
+}
+async function playCustom(id){
+  const ep=media().custom.find(e=>e.id===id); if(!ep) return;
+  if(playing&&playing.id===id){ stopAll(); render(); return; }
+  stopAll();
+  if(ep.blob){ let b=null; try{ b=await idbDo("readonly",st=>st.get(ep.blob)); }catch(e){} if(!b){ toast("Audio introuvable sur ce téléphone"); return; } playing={id}; showMini(ep.t,URL.createObjectURL(b)); }
+  else if(ep.url&&/\.(mp3|m4a|aac|wav|ogg|webm)(\?|$)/i.test(ep.url)){ playing={id}; showMini(ep.t,ep.url); }
+  else if(ep.url){ window.open(ep.url,"_blank","noopener"); return; }
+  else { toast("Ajoute un lien ou un audio à cet épisode"); return; }
+  render();
+}
+async function saveAudio(blob,t,dur){
+  const id="au"+Date.now().toString(36);
+  try{ await idbDo("readwrite",st=>st.put(blob,id)); }catch(e){ toast("Impossible d'enregistrer l'audio sur ce téléphone"); return; }
+  mutProf(p=>{ media().custom.push({id:"e"+id,th:momentId,t:t||"Mon épisode du "+fmtShort(todayK()),blob:id,dur:dur||""}); });
+  toast("Épisode ajouté 🎙");
+}
+async function recStart(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){ toast("L'enregistrement n'est pas disponible sur ce téléphone"); return; }
+  try{
+    recTitle=((document.getElementById("ep-t")||{}).value||"").trim();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; const mr=new MediaRecorder(stream);
+    mr.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    mr.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); const secs=Math.round((Date.now()-recT0)/1000); const t=recTitle; rec=null; clearInterval(recTimer);
+      saveAudio(new Blob(chunks,{type:mr.mimeType||"audio/webm"}),t,Math.floor(secs/60)+" min "+String(secs%60).padStart(2,"0")+" s"); render(); };
+    rec=mr; recT0=Date.now(); mr.start(); render();
+    recTimer=setInterval(()=>{ const el=document.getElementById("rec-time"); if(el){ const s2=Math.round((Date.now()-recT0)/1000); el.textContent=Math.floor(s2/60)+":"+String(s2%60).padStart(2,"0"); } },500);
+  }catch(e){ toast("Autorise le micro pour t'enregistrer"); }
+}
 /* ---------- Dates ---------- */
 const pad = n => String(n).padStart(2,"0");
 const key = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -598,7 +737,7 @@ function afterChange(k,pb,before){
 
 /* ---------- Rendu ---------- */
 let sel=todayK(), tab="accueil", editing=null, menuW=null, calM=null, sportW=null;
-const TABS=[["accueil","🏡","Accueil"],["menus","🥗","Menus"],["sport","💪","Sport"],["skincare","🧴","Skincare"],["soins","💅","Soins"],["suivi","📈","Suivi"]];
+const TABS=[["accueil","🏡","Accueil"],["menus","🥗","Menus"],["sport","💪","Sport"],["skincare","🧴","Skincare"],["soins","💅","Soins"],["suivi","📈","Suivi"],["moments","🎧","Moments"]];
 const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 const box = () => '<span class="box">'+CHECK+'</span>';
 function row(a,attrs,done,title,sub,right){
@@ -923,7 +1062,7 @@ function vSuivi(){
 function render(){
   document.getElementById("datelbl").innerHTML='<b>'+fmtLong(sel)+'</b><span>'+(sel===todayK()?"Aujourd\u2019hui · ":"")+prog(sel)+'</span>';
   document.getElementById("tabs").innerHTML=TABS.map(t=>'<button class="tab'+(t[0]===tab?' on':'')+'" data-a="tab" data-t="'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'><span class="ic">'+t[1]+'</span>'+t[2]+'</button>').join("");
-  const v={accueil:vAccueil,menus:vMenus,sport:vSport,skincare:vSkin,soins:vSoins,suivi:vSuivi}[tab]();
+  const v={accueil:vAccueil,menus:vMenus,sport:vSport,skincare:vSkin,soins:vSoins,suivi:vSuivi,moments:vMoments}[tab]();
   const el=document.getElementById("view"); el.innerHTML=v;
 }
 function go(t){ tab=t; editing=null; try{ if(location.hash!=="#"+t) history.replaceState(null,"","#"+t); }catch(e){ location.hash=t; } el().classList.remove("view"); void el().offsetWidth; el().classList.add("view"); render(); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -960,6 +1099,16 @@ document.addEventListener("click",e=>{
     case "resetcourses": mutProf(p=>{ p.courses={}; }); toast("Liste remise à zéro 🛒"); break;
     case "calprev": case "calnext": { const [y,m]=calM.split("-").map(Number); const d=new Date(y,m-1+(a==="calnext"?1:-1),1); calM=key(d).slice(0,7); render(); break; }
     case "wishdone": { const i=+b.dataset.i; mutProf(p=>{ p.wish[i].f=p.wish[i].f?0:1; }); if(S.prof.wish[i].f){ confetti(80); toast("Tu l'as fait ! Tu le méritais 💫"); } break; }
+    case "moment": momentId=b.dataset.id; render(); break;
+    case "playdemo": playDemo(b.dataset.id); break;
+    case "playcustom": playCustom(b.dataset.id); break;
+    case "ministop": stopAll(); render(); break;
+    case "listened": mutProf(()=>{ const m=media(); m.listened[b.dataset.id]=m.listened[b.dataset.id]?0:1; }); break;
+    case "rate": mutProf(()=>{ const m=media(), v=+b.dataset.v; m.rating[b.dataset.id]=m.rating[b.dataset.id]===v?0:v; }); break;
+    case "delep": { const id=b.dataset.id; if(delPending!==id){ delPending=id; toast("Touche encore ✕ pour supprimer cet épisode"); setTimeout(()=>{ if(delPending===id) delPending=null; },4000); break; }
+      delPending=null; const ep=media().custom.find(e=>e.id===id); if(playing&&playing.id===id) stopAll(); if(ep&&ep.blob) idbDo("readwrite",st=>st.delete(ep.blob)).catch(()=>{}); mutProf(()=>{ const m=media(); m.custom=m.custom.filter(e=>e.id!==id); }); toast("Épisode supprimé"); break; }
+    case "recstart": recStart(); break;
+    case "recstop": if(rec) rec.stop(); break;
     case "install": if(installEvt){ installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt=null; render(); }); } break;
     case "remon": mutProf(p=>{ p.rem=p.rem||{}; const id=b.dataset.id; const c=remCfg().find(x=>x.id===id); p.rem[id]={h:c.h,on:c.on?0:1}; }); break;
     case "ics": giveFile("rappels-glow-up.ics","text/calendar",icsText()); break;
@@ -976,6 +1125,8 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches("span[data-a]")){ e.preventDefault(); e.target.click(); } });
 document.addEventListener("change",e=>{
   if(e.target.id==="ph-file"){ const fm=e.target.form; uploadPhoto(e.target.files[0],fm.elements.a.value,fm.elements.d.value); return; }
+  if(e.target.id==="ep-file"){ const fl=e.target.files[0]; if(fl) saveAudio(fl,(document.getElementById("ep-t")||{}).value||fl.name.replace(/\.[^.]+$/,""),""); return; }
+  if(e.target.dataset&&e.target.dataset.in&&e.target.dataset.in.startsWith("epnote-")){ const id=e.target.dataset.in.slice(7), v=String(e.target.value).trim().slice(0,200); mutProf(()=>{ const m=media(); if(v) m.notes[id]=v; else delete m.notes[id]; }); return; }
   if(e.target.id==="imp-file"){ const fl=e.target.files[0]; if(fl) fl.text().then(importData); return; }
   const f=e.target.dataset&&e.target.dataset.in; if(!f) return;
   if(f.startsWith("rem-")){ const id=f.slice(4), v=e.target.value; if(!/^\d{2}:\d{2}$/.test(v)) return; mutProf(p=>{ p.rem=p.rem||{}; const c=remCfg().find(x=>x.id===id); p.rem[id]={h:v,on:c.on?1:0}; }); return; }
@@ -990,6 +1141,9 @@ document.addEventListener("change",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault(); const fm=e.target, t=fm.dataset.f, fd=new FormData(fm);
   if(t==="meal"){ const ck=fm.dataset.ck, v=String(fd.get("t")||"").trim(); editing=null; mutProf(p=>{ if(v){ p.custom[ck]=v; } else delete p.custom[ck]; }); if(v) toast("Repas enregistré ✓"); }
+  if(t==="ep"){ const tt=String(fd.get("t")||"").trim(), u=String(fd.get("u")||"").trim(); if(!tt) return; if(u&&!/^https:\/\//i.test(u)){ toast("Le lien doit commencer par https://"); return; }
+    if(!u){ toast("Ajoute un lien, ou utilise « M'enregistrer » ou « Importer un audio »"); return; }
+    mutProf(()=>{ media().custom.push({id:"e"+Date.now().toString(36),th:momentId,t:tt,url:u}); }); toast("Épisode ajouté 🎧"); return; }
   if(t==="paste"){ importData(String(fd.get("t")||"")); return; }
   if(t==="goal"){ const v=String(fd.get("t")||"").trim(); if(!v) return; const wk=fm.dataset.w; mutProf(p=>{ p.goals=p.goals||{}; (p.goals[wk]=p.goals[wk]||[]).push({t:v,f:0}); }); toast("Objectif ajouté 🎯"); }
   if(t==="soin"){ const l=String(fd.get("l")||"").trim(), c=String(fd.get("c")), d=String(fd.get("d")||sel); if(!l||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
