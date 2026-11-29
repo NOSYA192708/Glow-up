@@ -486,62 +486,73 @@ let openRecipe=null, assets=null, uploading=false;
 const MOMENTS = [
  {id:"regles",e:"🌷",n:"Premières règles",pour:"Pour les jeunes filles et les parents qui les accompagnent",
   intro:"Un moment important, qu'on peut vivre avec douceur quand on sait à quoi s'attendre et qu'on se sent entourée.",
-  box:["Un petit guide illustré pour comprendre son corps","Un kit pour tester plusieurs protections","Une bouillotte toute douce","Une tisane réconfortante","Un carnet pour noter son cycle","Une carte pour écrire un mot à sa fille"],
+  box:["Un petit guide illustré pour comprendre son corps","Un kit pour tester plusieurs protections","Une bouillotte toute douce","Une tisane réconfortante","Un carnet pour noter son cycle","Une carte pour écrire un mot à sa fille","Une carte « Papa, je compte sur toi » pour embarquer l'entourage"],
+  ent:[{id:"r4",who:"Papa",t:"Papa, tu peux aussi en parler",d:"Comment un père peut accompagner sa fille sans malaise.",s:"Papa, les règles de ta fille, ce n'est pas seulement une affaire de femmes. Un mot simple, une boîte de protections qu'on achète sans en faire une histoire, une bouillotte préparée le soir. Ta présence tranquille lui montre que son corps n'a rien de honteux."},
+   {id:"r5",who:"Frère",t:"Grand frère, petit frère : zéro moquerie",d:"Apprendre aux garçons à respecter ce moment.",s:"Les blagues sur les règles peuvent blesser plus qu'on ne le croit. Dans cet épisode, on parle aux frères : comment être un allié, garder un secret quand on vous le confie, et faire de la maison un endroit où l'on se sent en sécurité."}],
   eps:[
    {id:"r1",t:"C'est quoi, les règles ?",d:"Expliquer simplement ce qui se passe dans le corps, sans gêne.",s:"Bienvenue dans ce premier épisode. Les règles, c'est un signe que ton corps grandit. Chaque mois, il se prépare, puis il se renouvelle. C'est naturel, et ça arrive à la moitié de l'humanité. Dans cet épisode, on en parle simplement, sans tabou et sans gêne."},
    {id:"r2",t:"Préparer sa petite trousse",d:"Ce qu'on peut glisser dans son sac pour se sentir sereine.",s:"Avoir une petite trousse avec soi, c'est se sentir prête. Une protection de rechange, une culotte, des mouchoirs, et pourquoi pas un petit mot doux. On fait le tour ensemble de ce qui rassure vraiment."},
    {id:"r3",t:"En parler en famille",d:"Des idées pour ouvrir la conversation entre mère et fille.",s:"Parler des règles en famille, ça peut sembler intimidant. Pourtant, quelques mots suffisent pour ouvrir la porte. Dans cet épisode, des idées concrètes pour lancer la conversation avec bienveillance."}]},
  {id:"cycle",e:"🌙",n:"Mon cycle au quotidien",pour:"Pour toutes les femmes qui veulent mieux se connaître",
   intro:"Mieux comprendre son cycle aide à s'organiser, à bouger et à prendre soin de soi au bon moment.",
-  box:["Un carnet de suivi du cycle","Une huile de massage pour le ventre","Une tisane cocooning","Des chaussettes toutes douces","Une carte des 4 phases du cycle"],
+  box:["Un carnet de suivi du cycle","Une huile de massage pour le ventre","Une tisane cocooning","Des chaussettes toutes douces","Une carte des 4 phases du cycle","Une carte explicative pour le partenaire"],
+  ent:[{id:"c4",who:"Partenaire",t:"Comprendre le cycle de sa partenaire",d:"Les bases, pour mieux la soutenir au quotidien.",s:"Le cycle influence l'énergie, l'humeur et le corps. Le comprendre, ce n'est pas tout expliquer par les hormones. C'est écouter, proposer sans imposer, et adapter le quotidien quand c'est plus difficile. Un épisode pour les partenaires qui veulent bien faire."},
+   {id:"c5",who:"Collègue, ami",t:"Au travail et entre amis",d:"Des gestes simples qui changent une journée difficile.",s:"Une collègue qui a mal au ventre, une amie fatiguée. Parfois, il suffit de proposer une pause, un thé, ou juste de ne pas juger. Un épisode sur la bienveillance au quotidien."}],
   eps:[
    {id:"c1",t:"Les quatre saisons du cycle",d:"Hiver, printemps, été, automne : une façon douce de voir son mois.",s:"On compare souvent le cycle aux quatre saisons. Un temps pour se reposer, un temps pour se relancer, un temps où l'on rayonne, et un temps pour ralentir. Apprendre à les reconnaître, c'est apprendre à s'écouter."},
    {id:"c2",t:"Bouger selon son énergie",d:"Adapter le sport à son ressenti du moment.",s:"Certains jours, on a envie de tout donner. D'autres, une marche ou un peu de yoga suffisent. Et c'est très bien comme ça. Dans cet épisode, on parle de bouger avec son corps, pas contre lui."},
    {id:"c3",t:"Quand en parler à un professionnel",d:"Repérer les signes qui méritent un avis médical.",s:"Des douleurs qui empêchent de vivre normalement, ce n'est pas à banaliser. Cet épisode t'aide à repérer quand il est utile de consulter un médecin ou une sage-femme, pour être accompagnée."}]},
  {id:"maternite",e:"🤍",n:"Grossesse & post-partum",pour:"Pour les futures et jeunes mamans",
   intro:"Un chapitre plein d'émotions, où prendre soin de soi compte autant que préparer l'arrivée du bébé.",
-  box:["Une huile de massage neutre","Un carnet de souvenirs","Des chaussettes chaudes","Un bon pour un moment rien qu'à soi","Une liste des personnes à appeler en cas de besoin"],
+  box:["Une huile de massage neutre","Un carnet de souvenirs","Des chaussettes chaudes","Un bon pour un moment rien qu'à soi","Une liste des personnes à appeler en cas de besoin","Un petit guide « 10 façons d'aider » pour le futur papa"],
+  ent:[{id:"m4",who:"Futur papa",t:"Devenir papa : trouver sa place",d:"Accompagner la grossesse et s'y préparer soi aussi.",s:"Pendant la grossesse, le futur papa peut se sentir un peu à l'écart. Pourtant sa place est essentielle. Venir aux rendez-vous, préparer la maison, écouter les peurs de sa partenaire, et parler des siennes. Un épisode pour les futurs pères."},
+   {id:"m5",who:"Partenaire, famille",t:"Le post-partum vu par l'entourage",d:"Comment aider vraiment après la naissance.",s:"Après une naissance, l'aide la plus précieuse est souvent concrète : un repas, une lessive, une nuit de sommeil offerte. Et surtout, demander à la maman comment elle va, elle. Un épisode pour toute la famille."}],
   eps:[
    {id:"m1",t:"Prendre soin de soi pendant la grossesse",d:"Des petits rituels pour se sentir bien dans son corps qui change.",s:"Pendant la grossesse, le corps change vite. Quelques rituels simples peuvent faire beaucoup de bien : du repos, de l'hydratation, des moments pour soi. On en parle ensemble, en douceur."},
    {id:"m2",t:"Le quatrième trimestre",d:"Les premières semaines après la naissance, sans filtre.",s:"On parle beaucoup de la grossesse, moins de l'après. Les premières semaines avec un bébé sont intenses. Cet épisode est là pour normaliser ce que tu vis et te rappeler que tu n'es pas seule."},
    {id:"m3",t:"Demander de l'aide sans culpabiliser",d:"Pourquoi se faire aider est une force.",s:"Demander de l'aide, ce n'est pas un échec. C'est une façon de prendre soin de toi et de ta famille. Dans cet épisode, des idées concrètes pour oser demander."}]},
  {id:"menopause",e:"🌸",n:"Ménopause",pour:"Pour les femmes en périménopause et ménopause",
   intro:"Une nouvelle saison de vie, qu'on peut aborder avec plus de sérénité quand on en parle librement.",
-  box:["Un brumisateur rafraîchissant","Une crème hydratante pour le corps","Une tisane du soir","Un carnet pour noter ses ressentis","Un petit guide des gestes doux du quotidien"],
+  box:["Un brumisateur rafraîchissant","Une crème hydratante pour le corps","Une tisane du soir","Un carnet pour noter ses ressentis","Un petit guide des gestes doux du quotidien","Une carte pour ouvrir la discussion avec son partenaire"],
+  ent:[{id:"n4",who:"Partenaire",t:"Ménopause : le guide du partenaire",d:"Comprendre ce qu'elle traverse et rester proche.",s:"Bouffées de chaleur, nuits agitées, changements d'humeur : la ménopause se vit à deux. Cet épisode aide les partenaires à comprendre ce qui se passe, à garder le dialogue ouvert, et à rester une équipe."},
+   {id:"n5",who:"Enfants adultes",t:"Soutenir sa mère",d:"Quand les enfants deviennent des alliés.",s:"Les enfants, même adultes, ne savent pas toujours que leur mère traverse la ménopause. En parler, c'est mieux se comprendre. Un épisode pour les fils et les filles qui veulent être présents."}],
   eps:[
    {id:"n1",t:"Périménopause : les premiers signes",d:"Reconnaître les changements et mettre des mots dessus.",s:"La périménopause peut commencer plusieurs années avant la ménopause. Le sommeil, l'humeur, le cycle peuvent changer. Mettre des mots sur ce qu'on vit, c'est déjà se sentir mieux."},
    {id:"n2",t:"Sommeil et chaleurs : les gestes doux",d:"Des astuces simples pour des nuits plus sereines.",s:"Une chambre fraîche, des couches de vêtements légers, un rituel du soir apaisant. Ce sont de petits gestes, mais ils peuvent changer une nuit. Et si c'est difficile, un professionnel de santé peut t'accompagner."},
    {id:"n3",t:"Une nouvelle saison de vie",d:"Changer de regard sur cette étape.",s:"La ménopause n'est pas une fin. C'est une nouvelle saison, avec ses défis et ses libertés. Dans cet épisode, des femmes partagent ce que cette étape leur a apporté."}]},
  {id:"confiance",e:"✨",n:"Confiance en soi",pour:"Pour chaque femme, à chaque âge",
   intro:"Se sentir bien dans sa peau, ça se cultive, un petit pas après l'autre.",
-  box:["Un miroir de poche avec une phrase positive","Un carnet de gratitude","Des cartes d'affirmations","Une bougie pour un moment à soi"],
+  box:["Un miroir de poche avec une phrase positive","Un carnet de gratitude","Des cartes d'affirmations","Une bougie pour un moment à soi","Des cartes à offrir à ceux qui nous soutiennent"],
+  ent:[{id:"f4",who:"Hommes alliés",t:"Les mots qui font grandir",d:"Le rôle des pères, frères et partenaires dans la confiance d'une femme.",s:"Un compliment sur une réussite plutôt que sur un physique. Une écoute sans interrompre. Les hommes de l'entourage ont un vrai pouvoir sur la confiance des femmes qu'ils aiment. Dans cet épisode, on en parle avec eux."},
+   {id:"f5",who:"Amis",t:"Être l'ami qui encourage",d:"Célébrer les victoires des autres.",s:"Être un bon ami, c'est aussi applaudir les projets des autres, même les plus fous. Un épisode sur l'art d'encourager."}],
   eps:[
    {id:"f1",t:"Le miroir bienveillant",d:"Changer la façon dont on se parle à soi-même.",s:"Et si tu te parlais comme tu parles à ta meilleure amie ? Dans cet épisode, un petit exercice à faire devant le miroir, chaque matin, pour changer ton regard sur toi."},
    {id:"f2",t:"Oser dire non",d:"Poser ses limites avec douceur et fermeté.",s:"Dire non, c'est aussi dire oui à soi. On parle des petites phrases qui aident à poser ses limites, sans se justifier et sans culpabiliser."},
    {id:"f3",t:"Célébrer ses petites victoires",d:"Remarquer chaque progrès, même minuscule.",s:"Une séance de sport, un verre d'eau de plus, une routine du soir faite malgré la fatigue. Ce sont des victoires. Dans cet épisode, on apprend à les célébrer."}]}
 ];
-let recTitle="", momentId="regles", playing=null, rec=null, recT0=0, recTimer=null;
+let recAud="elle", momentAud="tous", recTitle="", momentId="regles", playing=null, rec=null, recT0=0, recTimer=null;
 function media(){ S.prof.media=S.prof.media||{listened:{},rating:{},notes:{},custom:[]}; const m=S.prof.media; m.listened=m.listened||{}; m.rating=m.rating||{}; m.notes=m.notes||{}; m.custom=m.custom||[]; return m; }
 function epCard(ep,custom){
   const m=media(), done=m.listened[ep.id], r=m.rating[ep.id]||0, isPlay=playing&&playing.id===ep.id;
   const hasAudio=custom&&(ep.blob||ep.url);
-  let h='<div class="ep'+(done?' done':'')+'"><button class="play'+(isPlay?'':'')+'" data-a="'+(custom?'playcustom':'playdemo')+'" data-id="'+esc(ep.id)+'" aria-label="'+(isPlay?'Arrêter':'Écouter')+' : '+esc(ep.t)+'">'+(isPlay?'❚❚':'▶')+'</button><div class="tx"><b>'+esc(ep.t)+'</b><span class="meta">'+(custom?(ep.blob?'Mon enregistrement':(ep.url&&/\.(mp3|m4a|aac|wav|ogg|webm)(\?|$)/i.test(ep.url)?'Mon épisode audio':'Lien externe'))+(ep.dur?' · '+ep.dur:''):'Démo lue par la voix du téléphone · ≈ 1 min')+'</span>'+(ep.d?'<div class="small" style="margin-top:4px">'+esc(ep.d)+'</div>':'');
+  let h='<div class="ep'+(done?' done':'')+'"><button class="play'+(isPlay?'':'')+'" data-a="'+(custom?'playcustom':'playdemo')+'" data-id="'+esc(ep.id)+'" aria-label="'+(isPlay?'Arrêter':'Écouter')+' : '+esc(ep.t)+'">'+(isPlay?'❚❚':'▶')+'</button><div class="tx">'+(ep.who||ep.aud==="ent"?'<span class="tag gold" style="display:inline-block;margin-bottom:4px">🤝 Pour '+esc(ep.who||"l\'entourage")+'</span>':'')+'<b>'+esc(ep.t)+'</b><span class="meta">'+(custom?(ep.blob?'Mon enregistrement':(ep.url&&/\.(mp3|m4a|aac|wav|ogg|webm)(\?|$)/i.test(ep.url)?'Mon épisode audio':'Lien externe'))+(ep.dur?' · '+ep.dur:''):'Démo lue par la voix du téléphone · ≈ 1 min')+'</span>'+(ep.d?'<div class="small" style="margin-top:4px">'+esc(ep.d)+'</div>':'');
   h+='<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="sbtn" data-a="listened" data-id="'+esc(ep.id)+'">'+(done?'✓ Écouté':'Marquer écouté')+'</button><span class="hearts" role="group" aria-label="Ma note">'+[1,2,3,4,5].map(i=>'<button class="'+(i<=r?'on':'')+'" data-a="rate" data-id="'+esc(ep.id)+'" data-v="'+i+'" aria-label="'+i+' sur 5">💗</button>').join("")+'</span>'+(custom?'<button class="xbtn" data-a="delep" data-id="'+esc(ep.id)+'" aria-label="Supprimer l\'épisode">✕</button>':'')+'</div>';
   h+='<input class="field" style="margin-top:8px;min-height:40px;font-size:.85rem" id="note-'+esc(ep.id)+'" data-in="epnote-'+esc(ep.id)+'" maxlength="200" placeholder="Mon avis sur ce format…" value="'+esc(m.notes[ep.id]||"")+'">';
   return h+'</div></div>';
 }
 function vMoments(){
   const th=MOMENTS.find(x=>x.id===momentId)||MOMENTS[0], m=media();
-  const mine=m.custom.filter(c=>c.th===th.id);
-  const all=th.eps.length+mine.length, heard=th.eps.concat(mine).filter(e=>m.listened[e.id]).length;
-  let h='<div class="stack"><section class="card"><div class="card-h"><h2>Moments de vie</h2><span class="tag">Podcasts</span></div><p class="small muted" style="margin:-4px 0 12px">Des épisodes pour accompagner chaque étape de la vie d\'une femme. Écoute, note le format, et enregistre tes propres épisodes pour tester tes futures box.</p><div class="themes">'+
+  const mineAll=m.custom.filter(c=>c.th===th.id);
+  const fe=momentAud==="ent"?[]:th.eps, fn=momentAud==="elle"?[]:th.ent, mine=mineAll.filter(c=>momentAud==="tous"||(momentAud==="ent"?c.aud==="ent":c.aud!=="ent"));
+  const lst=fe.concat(fn,mine), all=lst.length, heard=lst.filter(e=>m.listened[e.id]).length;
+  let h='<div class="stack"><section class="card"><div class="card-h"><h2>Moments de vie</h2><span class="tag">Podcasts</span></div><p class="small muted" style="margin:-4px 0 12px">Des épisodes pour accompagner chaque étape de la vie d\'une femme, et pour celles et ceux qui l\'entourent. Écoute, note le format, et enregistre tes propres épisodes pour tester tes futures box.</p><div class="themes">'+
     MOMENTS.map(x=>'<button class="theme'+(x.id===th.id?' on':'')+'" data-a="moment" data-id="'+x.id+'"><span class="e">'+x.e+'</span>'+x.n+'</button>').join("")+'</div></section>';
   h+='<section class="mhero"><div class="eyebrow">'+esc(th.pour)+'</div><h2>'+th.e+' '+esc(th.n)+'</h2><p style="margin:0">'+esc(th.intro)+'</p><div class="chips"><span class="chip num">🎧 '+heard+' / '+all+' écoutés</span></div></section>';
-  h+='<section class="card"><div class="card-h"><h3>Épisodes</h3></div><div class="list">'+th.eps.map(e=>epCard(e,false)).join("")+mine.map(e=>epCard(e,true)).join("")+'</div></section>';
+  h+='<section class="card"><div class="card-h"><h3>Épisodes</h3></div><div class="daychips" style="margin-bottom:12px">'+[["tous","Tous"],["elle","Pour elle"],["ent","🤝 Pour l\'entourage"]].map(a=>'<button class="pill'+(momentAud===a[0]?' on':'')+'" data-a="aud" data-v="'+a[0]+'">'+a[1]+'</button>').join("")+'</div>'+(momentAud==="ent"?'<p class="small muted" style="margin:-4px 0 12px">Pères, frères, partenaires, amis : des épisodes pour celles et ceux qui accompagnent.</p>':'')+'<div class="list">'+fe.map(e=>epCard(e,false)).join("")+fn.map(e=>epCard(e,false)).join("")+mine.map(e=>epCard(e,true)).join("")+(all?'':'<div class="empty">Aucun épisode ici pour l\'instant.</div>')+'</div></section>';
   // ajouter un épisode
   h+='<section class="card"><div class="card-h"><h3>Ajouter mon épisode</h3></div>';
   if(rec) h+='<div class="rec"><span class="recdot"></span><b class="num" id="rec-time">0:00</b><span class="small muted" style="flex:1">Enregistrement en cours…</span><button class="sbtn pri" data-a="recstop">■ Terminer</button></div>';
-  else h+='<form class="form" data-f="ep" style="gap:8px"><input class="field" id="ep-t" name="t" maxlength="80" placeholder="Titre de l\'épisode" required aria-label="Titre"><input class="field" id="ep-u" name="u" type="url" inputmode="url" placeholder="Lien (fichier audio, Spotify, YouTube…) facultatif" aria-label="Lien"><div class="acts" style="padding:0;display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn pri" type="submit">Ajouter avec le lien</button><button class="sbtn" type="button" data-a="recstart">🎙 M\'enregistrer</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">📁 Importer un audio<input id="ep-file" type="file" accept="audio/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div></form><p class="small muted" style="margin:8px 0 0">L\'épisode est ajouté au thème « '+esc(th.n)+' ». Tes enregistrements restent sur ton téléphone.</p>';
+  else h+='<form class="form" data-f="ep" style="gap:8px"><input class="field" id="ep-t" name="t" maxlength="80" placeholder="Titre de l\'épisode" required aria-label="Titre"><select class="field" id="ep-aud" name="aud" aria-label="Pour qui"><option value="elle">Pour elle</option><option value="ent"'+(momentAud==="ent"?' selected':'')+'>Pour l\'entourage (pères, partenaires, frères, amis…)</option></select><input class="field" id="ep-u" name="u" type="url" inputmode="url" placeholder="Lien (fichier audio, Spotify, YouTube…) facultatif" aria-label="Lien"><div class="acts" style="padding:0;display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn pri" type="submit">Ajouter avec le lien</button><button class="sbtn" type="button" data-a="recstart">🎙 M\'enregistrer</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">📁 Importer un audio<input id="ep-file" type="file" accept="audio/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div></form><p class="small muted" style="margin:8px 0 0">L\'épisode est ajouté au thème « '+esc(th.n)+' ». Tes enregistrements restent sur ton téléphone.</p>';
   h+='</section>';
   h+='<section class="card soft"><h3>📦 Idée de box « '+esc(th.n)+' »</h3><ul class="boxlist">'+th.box.map(b=>'<li>'+esc(b)+'</li>').join("")+'<li>Un QR code vers les épisodes du thème</li></ul></section>';
   h+='<p class="small muted" style="text-align:center;margin:0">Contenus d\'information et de bien-être. Ils ne remplacent pas l\'avis d\'un professionnel de santé.</p>';
@@ -550,12 +561,13 @@ function vMoments(){
 function stopAll(){ try{ speechSynthesis.cancel(); }catch(e){} const a=document.getElementById("mini-a"); a.pause(); a.removeAttribute("src"); a.load(); playing=null; document.getElementById("mini").hidden=true; document.body.classList.remove("has-mini"); }
 function showMini(t,src){ const mi=document.getElementById("mini"), a=document.getElementById("mini-a"); document.getElementById("mini-t").textContent=t; mi.hidden=false; document.body.classList.add("has-mini"); if(src){ a.hidden=false; a.src=src; a.play().catch(()=>{}); } else a.hidden=true; }
 function playDemo(id){
-  const ep=MOMENTS.flatMap(x=>x.eps).find(e=>e.id===id); if(!ep) return;
+  const ep=MOMENTS.flatMap(x=>x.eps.concat(x.ent)).find(e=>e.id===id); if(!ep) return;
   if(playing&&playing.id===id){ stopAll(); render(); return; }
   stopAll();
   if(!("speechSynthesis" in window)){ toast("La lecture de démo n'est pas disponible sur ce téléphone"); return; }
   const u=new SpeechSynthesisUtterance(ep.t+". "+ep.s); u.lang="fr-FR"; u.rate=0.95;
-  const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang)); if(v) u.voice=v;
+  const fr=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)); const male=/thomas|nicolas|daniel|paul|henri|antoine|mathieu|jacques|male|homme/i;
+  const v=ep.who?(fr.find(x=>male.test(x.name))||fr[0]):(fr.find(x=>!male.test(x.name))||fr[0]); if(v) u.voice=v;
   u.onend=()=>{ if(playing&&playing.id===id){ stopAll(); media().listened[id]=1; persist("profil"); render(); } };
   playing={id}; showMini(ep.t+" · démo",null); speechSynthesis.speak(u); render();
 }
@@ -572,13 +584,13 @@ async function playCustom(id){
 async function saveAudio(blob,t,dur){
   const id="au"+Date.now().toString(36);
   try{ await idbDo("readwrite",st=>st.put(blob,id)); }catch(e){ toast("Impossible d'enregistrer l'audio sur ce téléphone"); return; }
-  mutProf(p=>{ media().custom.push({id:"e"+id,th:momentId,t:t||"Mon épisode du "+fmtShort(todayK()),blob:id,dur:dur||""}); });
+  const audSel=(document.getElementById("ep-aud")||{}).value||recAud||"elle"; mutProf(p=>{ media().custom.push({id:"e"+id,th:momentId,t:t||"Mon épisode du "+fmtShort(todayK()),blob:id,dur:dur||"",aud:audSel==="ent"?"ent":"elle"}); });
   toast("Épisode ajouté 🎙");
 }
 async function recStart(){
   if(!navigator.mediaDevices||!window.MediaRecorder){ toast("L'enregistrement n'est pas disponible sur ce téléphone"); return; }
   try{
-    recTitle=((document.getElementById("ep-t")||{}).value||"").trim();
+    recTitle=((document.getElementById("ep-t")||{}).value||"").trim(); recAud=(document.getElementById("ep-aud")||{}).value||"elle";
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
     const chunks=[]; const mr=new MediaRecorder(stream);
     mr.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
@@ -1100,6 +1112,7 @@ document.addEventListener("click",e=>{
     case "calprev": case "calnext": { const [y,m]=calM.split("-").map(Number); const d=new Date(y,m-1+(a==="calnext"?1:-1),1); calM=key(d).slice(0,7); render(); break; }
     case "wishdone": { const i=+b.dataset.i; mutProf(p=>{ p.wish[i].f=p.wish[i].f?0:1; }); if(S.prof.wish[i].f){ confetti(80); toast("Tu l'as fait ! Tu le méritais 💫"); } break; }
     case "moment": momentId=b.dataset.id; render(); break;
+    case "aud": momentAud=b.dataset.v; render(); break;
     case "playdemo": playDemo(b.dataset.id); break;
     case "playcustom": playCustom(b.dataset.id); break;
     case "ministop": stopAll(); render(); break;
@@ -1143,7 +1156,7 @@ document.addEventListener("submit",e=>{
   if(t==="meal"){ const ck=fm.dataset.ck, v=String(fd.get("t")||"").trim(); editing=null; mutProf(p=>{ if(v){ p.custom[ck]=v; } else delete p.custom[ck]; }); if(v) toast("Repas enregistré ✓"); }
   if(t==="ep"){ const tt=String(fd.get("t")||"").trim(), u=String(fd.get("u")||"").trim(); if(!tt) return; if(u&&!/^https:\/\//i.test(u)){ toast("Le lien doit commencer par https://"); return; }
     if(!u){ toast("Ajoute un lien, ou utilise « M'enregistrer » ou « Importer un audio »"); return; }
-    mutProf(()=>{ media().custom.push({id:"e"+Date.now().toString(36),th:momentId,t:tt,url:u}); }); toast("Épisode ajouté 🎧"); return; }
+    mutProf(()=>{ media().custom.push({id:"e"+Date.now().toString(36),th:momentId,t:tt,url:u,aud:String(fd.get("aud"))==="ent"?"ent":"elle"}); }); toast("Épisode ajouté 🎧"); return; }
   if(t==="paste"){ importData(String(fd.get("t")||"")); return; }
   if(t==="goal"){ const v=String(fd.get("t")||"").trim(); if(!v) return; const wk=fm.dataset.w; mutProf(p=>{ p.goals=p.goals||{}; (p.goals[wk]=p.goals[wk]||[]).push({t:v,f:0}); }); toast("Objectif ajouté 🎯"); }
   if(t==="soin"){ const l=String(fd.get("l")||"").trim(), c=String(fd.get("c")), d=String(fd.get("d")||sel); if(!l||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
